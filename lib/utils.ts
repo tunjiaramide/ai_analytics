@@ -1,6 +1,16 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { NextAuthOptions } from 'next-auth'
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+export function getServerSession(): NextAuthOptions {
+  return {
+    providers: [],
+    callbacks: {
+      session: ({ session, token }) => ({
+        ...session,
+        user: {
+          ...session.user,
+          id: token.sub,
+        },
+      }),
+    },
+  }
 }
